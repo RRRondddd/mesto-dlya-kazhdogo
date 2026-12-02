@@ -6,15 +6,15 @@
   .guide.wrap { width:100%; max-width:none; margin:0; }
   .guide-sheet { margin:0; border:0; padding:0; break-inside:avoid; }
   .guide-sheet+.guide-sheet { break-before:page; }
-  .guide-cover { padding:5mm; margin-bottom:3mm; }
+  .guide-cover { padding:6mm; margin-bottom:4mm; }
   .guide-cover h1,.guide-cover h2 { font-size:26pt; }
   .guide-sheet h2:not(.guide-cover h2) { font-size:16pt; }
   .guide-sheet h3 { font-size:12pt; }
-  .guide-sheet p { font-size:9.5pt; }
-  .guide-sheet figcaption,.guide-colors { font-size:8pt; }
+  .guide-sheet p { font-size:10.5pt; }
+  .guide-sheet figcaption,.guide-colors { font-size:8.5pt; }
   .guide-logos,.guide-colors,.guide-examples { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .guide-row { grid-template-columns:1fr 1fr; }
-  .guide-row img { height:34mm; }
-  .guide-examples img { height:28mm; }
-  .guide-symbols img { height:12mm; }
+  .guide-row img { height:40mm; }
+  .guide-examples img { height:35mm; }
+  .guide-symbols img { height:15mm; }
 }
