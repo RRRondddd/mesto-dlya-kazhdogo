@@ -1,7 +1,27 @@
+import {ArrowUpRight, Download, Printer} from 'lucide-react';
 import {AppLink} from '../components/AppLink';
-import {asset,brand,colors,design,img} from '../data/campaign';
-import {versions} from './Campaign';
-export function Guide(){
- return <div className="guide wrap"><div className="guide-toolbar"><AppLink to="/campaign">К материалам кампании</AppLink><a href={asset("downloads/brand-guide.pdf")} download>Скачать PDF</a><button className="button" onClick={()=>window.print()}>Печать / сохранить PDF</button></div><article className="guide-sheet"><small>МЕСТО ДЛЯ КАЖДОГО · ГАЙДЛАЙН · 1/2</small><h1>Фирменный стиль</h1><div className="guide-logos">{versions.map(([key,title])=><figure key={key}><img className={key==='light'?'darkmark':''} src={brand(key)} alt=""/><figcaption>{title}</figcaption></figure>)}</div><div className="guide-row"><img src={brand('construction')} alt="Знак на сетке с охранным полем X"/><div><h2>Охранное поле</h2><p>Оставляйте свободный отступ X со всех сторон. X равен диаметру головы фигуры. На мелких носителях используйте отдельный знак.</p></div></div><h2>Палитра</h2><div className="guide-colors">{colors.map(([name,code])=><div key={code}><div style={{background:code}}/><b>{name}</b><br/>{code}</div>)}</div><h2>Типографика</h2><p><b>Futura / Jost</b> — заголовки, навигация, основной текст. <span className="hand">Comic Sans / Bad Script</span> — короткие эмоциональные акценты. В веб-проекте подключены кириллические Jost и Bad Script.</p></article>
- <article className="guide-sheet"><small>МЕСТО ДЛЯ КАЖДОГО · ГАЙДЛАЙН · 2/2</small><h2>Графика и голос</h2><div className="guide-patterns">{['people','organic','lines'].map(name=><img key={name} src={brand('pattern-'+name)} alt={'Фирменный паттерн: '+({people:'люди',organic:'формы',lines:'линии'}[name])}/>)}</div><div className="guide-row"><img src={img('hero')} alt="Групповой портрет в тёплом естественном свете"/><div><h3>Фотостиль и композиция</h3><p>Естественный свет, открытые жесты, совместные действия. Используйте один крупный снимок и пару бумажных слоёв. Оставляйте вокруг заголовка свободное поле.</p></div></div><div className="guide-comparison"><figure><img src={brand('horizontal')} alt="Горизонтальный логотип с исходными пропорциями"/><figcaption>Верно · исходные пропорции</figcaption></figure><figure><img className="incorrect-logo" src={brand('horizontal')} alt="Искажённый логотип"/><figcaption>Ошибка · искажение пропорций</figcaption></figure></div><div className="guide-examples">{['post','story','poster','banner'].map(name=><img src={design(name)} key={name} alt={'Пример макета '+name}/>)}</div><h3>Тон общения</h3><p>Приглашайте простыми словами. Показывайте общие действия и уважайте выбор человека. «Сделай первый шаг» и «Здесь есть место тебе» подходят для коротких носителей.</p></article></div>;
+import {Photo, SportIcon} from '../components/Sport';
+import {asset, brand, colors, design, logoVersions, patterns} from '../data/campaign';
+
+export function Guide() {
+  return <div className="guide wrap">
+    <div className="guide-toolbar"><AppLink className="under" to="/campaign#guide">К кампании <ArrowUpRight size={16}/></AppLink><a className="download" href={asset('downloads/brand-guide.pdf')} download><Download size={17}/> Скачать PDF</a><button type="button" className="button" onClick={() => window.print()}><Printer size={17}/> Печать</button></div>
+    <article className="guide-sheet">
+      <header className="guide-cover"><div><p className="eyebrow">01 / Фирменный стиль</p><h1>Бежим вместе.</h1><p>Разные возможности. Общий финиш.</p></div><img src={brand('mark')} alt="Графический знак кампании"/></header>
+      <h2>Логотип и версии</h2>
+      <div className="guide-logos">{logoVersions.map(([key,title]) => <figure key={key}><div className={'version-logo version-'+key}><img src={brand(key)} alt=""/></div><figcaption>{title}</figcaption></figure>)}</div>
+      <div className="guide-row"><img src={brand('construction')} alt="Сетка построения и охранное поле"/><div><h3>Охранное поле и размер</h3><p>Отступ X равен диаметру головы бегуна. Полный логотип — от 32 мм или 120 px. От 24 px используйте отдельный знак.</p></div></div>
+      <h2>Палитра</h2><div className="guide-colors">{colors.map(([title,code]) => <div key={code}><div style={{background:code}}/><b>{title}</b><br/>{code}</div>)}</div>
+      <h2>Типографика</h2><div className="guide-row"><div><strong>500 м / 1 км / 3 км / 5 км</strong><p>Futura и техническая альтернатива Jost для кириллицы.</p></div><div><span className="hand">Твой темп!</span><p>Comic Sans и Bad Script для рукописных акцентов.</p></div></div>
+    </article>
+    <article className="guide-sheet">
+      <header className="guide-cover"><div><p className="eyebrow">02 / Визуальный язык</p><h2>В движении.</h2><p>Фотография, паттерны и рекламные носители.</p></div><SportIcon name="flags"/></header>
+      <div className="guide-patterns">{patterns.map(([key,title]) => <figure key={key}><img src={brand(key)} alt=""/><figcaption>{title}</figcaption></figure>)}</div>
+      <div className="guide-symbols">{['watch','medal','bib','arrow','racer','whistle'].map(name => <SportIcon name={name} key={name}/>)}</div>
+      <div className="guide-row"><Photo name="accessible" alt="Участники с разными способами мобильности на маршруте"/><div><h3>Фотография и композиция</h3><p>Тёплый свет и движение на уровне участников. Оставляйте свободное поле для заголовка, используйте одну главную диагональ и не закрывайте лица декором.</p></div></div>
+      <div className="guide-comparison"><figure><img src={brand('horizontal')} alt="Логотип в исходных пропорциях"/><figcaption>Верно · свободное поле и исходные пропорции</figcaption></figure><figure><img className="incorrect-logo" src={brand('horizontal')} alt="Искажённые пропорции логотипа"/><figcaption>Ошибка · сжатие знака</figcaption></figure></div>
+      <div className="guide-examples">{[['post','Пост'],['poster','Афиша'],['shirt-mock','Футболка'],['medal-mock','Медаль']].map(([key,title]) => <figure key={key}><img src={design(key)} alt=""/><figcaption>{title}</figcaption></figure>)}</div>
+      <h3>Tone of voice</h3><p>Говорите коротко, уважительно и прямо. Дайте понятный следующий шаг: «Выбери дистанцию», «Двигайся в своём темпе».</p>
+    </article>
+  </div>;
 }

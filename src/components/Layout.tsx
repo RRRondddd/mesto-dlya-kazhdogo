@@ -3,12 +3,13 @@ import {Outlet, useLocation} from 'react-router-dom';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {brand} from '../data/campaign';
 import {AppLink, reducedMotion} from './AppLink';
+import {RaceTape, SportIcon} from './Sport';
 
-const sections = [['project','О проекте'],['values','Наши ценности'],['activities','Возможности'],['materials','Кампания']];
-const compactHeader = '(max-width: 840px)';
+const sections = [['race','О забеге'],['distances','Дистанции'],['program','Программа'],['access','Доступность'],['merch','Мерч']];
+const compactHeader = '(max-width: 1000px)';
 
 function Logo() {
-  return <AppLink to="/" className="logo" aria-label="Место для каждого — главная"><img src={brand('mark')} alt=""/><span>место для<br/>каждого<span className="logo-dot">.</span></span></AppLink>;
+  return <AppLink to="/" className="logo" aria-label="Бежим вместе — главная"><img src={brand('horizontal')} alt="" width={174} height={59}/></AppLink>;
 }
 
 export function Layout() {
@@ -69,7 +70,7 @@ export function Layout() {
   useEffect(() => {
     if (!main.current || !('IntersectionObserver' in window) || matchMedia(reducedMotion).matches) return;
     const nodes = [...main.current.querySelectorAll(
-      '.reveal, .section h2, .section h2 + p, .why p, .join > .split > div:first-child, .merch figure, .audiences article, .sketches article, .moodboard, .positioning, .construction, .process-list'
+      '.reveal, .section h2, .section h2 + p, .moodboard, .case-audience article, .logo-sketches article, .timeline li'
     )].filter(node => node.getBoundingClientRect().top > window.innerHeight);
     const observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
@@ -103,10 +104,17 @@ export function Layout() {
           {sections.map(([id,label]) => <AppLink key={id} onClick={() => setOpen(false)} to={'/#'+id}>{label}</AppLink>)}
           <AppLink className="case-link" onClick={() => setOpen(false)} to="/campaign">О кампании <ArrowUpRight size={14}/></AppLink>
         </nav>
-        <AppLink className="button header-cta" to="/#join">Присоединиться <ArrowUpRight size={17}/></AppLink>
+        <AppLink className="button header-cta" to="/#registration">Выйти на старт <ArrowUpRight size={17}/></AppLink>
       </div>
     </header>
     <main key={location.pathname} id="main" tabIndex={-1} ref={main}><Outlet/></main>
-    <footer className="site-footer"><div className="wrap footer-grid"><div><Logo/><p>Разные люди. Равные возможности.</p></div><nav aria-label="Навигация в подвале"><AppLink to="/#activities">Возможности</AppLink><AppLink to="/campaign">Исследование и дизайн</AppLink><AppLink to="/guide">Гайдлайн</AppLink></nav><small>Учебный проект социальной коммуникационной кампании</small></div></footer>
+    <footer className="site-footer">
+      <RaceTape/>
+      <div className="wrap footer-grid">
+        <div className="footer-title"><strong>Увидимся<br/>на старте!</strong><SportIcon name="confetti"/></div>
+        <div className="footer-links"><Logo/><nav aria-label="Навигация в подвале"><AppLink to="/#distances">Дистанции</AppLink><AppLink to="/#registration">Выйти на старт</AppLink><AppLink to="/campaign">О кампании</AppLink><AppLink to="/guide">Гайдлайн</AppLink></nav></div>
+        <small>Учебный проект социальной коммуникационной кампании · Новосибирск</small>
+      </div>
+    </footer>
   </>;
 }

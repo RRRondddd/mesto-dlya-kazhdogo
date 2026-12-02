@@ -1,63 +1,127 @@
 import {useState} from 'react';
+import {ArrowUpRight, Copy, Download} from 'lucide-react';
 import {AppLink} from '../components/AppLink';
-import {ArrowUpRight,Download} from 'lucide-react';
-import {asset,audiences,brand,colors,design,img,materials,scenes,sources} from '../data/campaign';
-import {Banner,Film,Gallery,Transcript} from '../components/Interactive';
 import {Feedback} from '../components/Feedback';
+import {Banner, Gallery, Transcript} from '../components/Interactive';
+import {Photo, SportIcon} from '../components/Sport';
+import {asset, brand, brandIcons, colors, design, logoVersions, materials, patterns, scenes, sources, stickers} from '../data/campaign';
+import {concept, initiatives, journey, metrics, portraits, segments, stages} from '../data/research';
 
-const sketches=[
- ['sketch-circle','Открытый круг','Четыре человека образуют круг с проходом. Пустое место оставлено для нового участника.'],
- ['sketch-support','Формы поддержки','Две органичные ленты соединяются в одном жесте.'],
- ['sketch-type','Общие буквы','Общие штрихи букв М и Д соединены рукописной линией.']
+const chapters = [
+ ['research','Исследование'],['mood','Moodboard'],['concept','Концепция'],['logo','Логотип'],
+ ['identity','Айдентика'],['artifacts','Материалы'],['feedback','Тестирование'],['guide','Гайдлайн'],
 ];
-export const versions=[['primary','Основной'],['horizontal','Горизонтальный'],['vertical','Вертикальный'],['mono','Монохромный'],['light','Светлый'],['mark','Знак'],['favicon','Favicon']];
-const days=[
- ['1–2','Пост ВКонтакте и лендинг','Представить идею, анонсировать исследование концепции.'],
- ['3–5','Сторис, стикеры, веб-баннер','Дать простой повод зайти, выбрать ценность и поделиться слоганом.'],
- ['6–7','А3 и городская визуализация','Показать кампанию в университетах и творческих пространствах.'],
- ['8–10','Ролик и мерч','Раскрыть идею через совместные действия и показать носители.'],
- ['11–14','Лендинг и тестирование','Предложить оценить концепцию, собрать ответы и определить приоритеты доработки.']
+const sketches = [
+ ['sketch-finish','Общий финиш','Бегун и спортсмен на коляске, объединённые одной лентой. Этот эскиз стал основой финального знака.'],
+ ['sketch-track','Одна дорожка','Параллельные дуги сходятся в одном направлении. Знак хорошо работает как графический паттерн.'],
+ ['sketch-type','Движение вместе','Наклон и линии скорости превращают буквы в самостоятельную спортивную эмблему.'],
 ];
-const extra=[
- ['outdoor','Городской стенд'],['phone','Сторис на смартфоне'],['print-cream','Принт кремовой футболки'],['print-rust','Принт терракотовой футболки'],['print-tote','Принт шоппера']
-];
-const comparison=[
- ['Основная идея','Равные профессиональные возможности','Поддержка аутичных людей','Общение и общие дела'],
- ['Аудитория','Люди с инвалидностью, работодатели','Аутичные люди, семьи, специалисты','Молодые горожане 18–30 лет и участники разных сообществ'],
- ['Деятельность','Компетенции, адаптация и трудоустройство','Образование, творчество, инклюзивные программы','Встречи, мастерские, волонтёрские форматы'],
- ['Коммуникация','Практическая и деловая','Личная, просветительская','Тёплая, разговорная, с простыми приглашениями'],
- ['Полезный подход','Прозрачное объяснение путей участия','Общение через творчество и видимое участие','Показывать людей равноправными участниками совместного дела'],
- ['Позиционирование','Профессиональная инклюзия','Поддержка аутичных людей и сообществ вокруг них','Открытое молодёжное сообщество с фокусом на повседневных связях']
-];
-const positioning=[
- ['Название','Место для каждого','Говорит о доступности через знакомое слово «место».'],
- ['Слоган','Разные люди. Равные возможности.','Две короткие фразы связывают разнообразие с возможностью действовать.'],
- ['Миссия','Открытая среда для участия','Показывает, к чему ведут встречи, творчество и помощь.'],
- ['Сообщение','Различия делают наше сообщество сильнее','Переносит внимание на вклад каждого человека.'],
- ['Обещание','Здесь можно быть собой','Снижает тревогу перед первым знакомством.'],
- ['Тон','Тёплый, искренний, современный','Простые слова и конкретные приглашения помогают начать разговор.'],
- ['Призыв','Стать частью сообщества','Даёт понятный первый шаг после знакомства с идеей.']
-];
-export function Campaign(){
- const [copy,setCopy]=useState('');
- async function copyColor(code:string){
-  try{await navigator.clipboard.writeText(code);setCopy('Скопировано '+code);}
-  catch{setCopy('Код для копирования: '+code);}
- }
- return <>
- <section className="wrap case-hero split"><div><AppLink className="under" to="/">На главную <ArrowUpRight size={16}/></AppLink><small className="eyebrow">ДИЗАЙН-КЕЙС · ВАРИАНТ № 8</small><h1>О кампании<span>.</span></h1><p>«Вместе мы сильнее» — исследование, айдентика и рекламные материалы учебной социальной инициативы «Место для каждого».</p><AppLink className="button" to="/guide">Гайдлайн <ArrowUpRight size={17}/></AppLink></div><img src={design('poster')} alt="Постер «Вместе мы сильнее»"/></section>
- <div className="case-index"><nav className="wrap" aria-label="Содержание кейса">{[['research','Исследование'],['audience','Аудитория'],['analogues','Аналоги'],['mood','Moodboard'],['concept','Концепция'],['identity','Айдентика'],['artifacts','Макеты'],['strategy','Стратегия'],['feedback','Обратная связь']].map(([key,title])=><AppLink key={key} to={'/campaign#'+key}>{title}</AppLink>)}</nav></div>
- <section className="section wrap split" id="research" tabIndex={-1}><div><small className="eyebrow">ИССЛЕДОВАНИЕ</small><h2>Что мешает людям быть вместе</h2><p>Одиночество описывает переживание недостатка значимых связей. Социальная изоляция описывает объективную ограниченность контактов. Стереотипы, недоступные помещения, сложная регистрация и отсутствие информации об условиях участия могут усиливать барьеры.</p><p>Открытые встречи с понятными правилами, доступная физическая и цифровая среда и совместные задачи создают возможности для общения. Кампания привлекает внимание к таким возможностям. Устойчивые связи требуют регулярных действий и инфраструктуры.</p><a className="under" href={sources.report}>Доклад ВОЗ · 30 июня 2025 <ArrowUpRight size={15}/></a></div><div className="stat"><strong>1 из 6</strong><p>Мировая оценка распространённости одиночества, ВОЗ, 2025.</p><a href={sources.news}>Публикация ВОЗ</a></div></section>
- <section className="section tinted" id="audience" tabIndex={-1}><div className="wrap"><h2>Кому мы говорим</h2><p>Основная аудитория — студенты и молодые специалисты 18–30 лет. Дополнительная — люди, которым сложно находить новые связи, люди с инвалидностью, волонтёры, творческие сообщества и активные горожане.</p><div className="audiences">{audiences.map(([title,text],i)=><article key={title}><img src={img('portrait-'+(i+2))} alt="" loading="lazy"/><h3>{title}</h3><p>{text}</p></article>)}</div><p>Портреты — исследовательские гипотезы. Иллюстрации сгенерированы для проекта.</p><ol className="journey">{['Знакомство','Интерес','Посещение сайта','Изучение возможностей','Решение присоединиться','Участие в сообществе'].map(step=><li key={step}>{step}</li>)}</ol></div></section>
- <section className="section wrap" id="analogues" tabIndex={-1}><h2>Близкие инициативы</h2><p>Everland и «Антон тут рядом» — социальные инициативы и источники коммуникационных практик. У «Места для каждого» свой фокус — повседневное общение и совместные действия широкой молодёжной аудитории.</p><p className="table-hint" id="comparison-hint">Прокрутите таблицу вправо, чтобы увидеть все столбцы.</p><div className="table-scroll comparison" tabIndex={0} role="region" aria-label="Сравнение социальных инициатив" aria-describedby="comparison-hint"><table><thead><tr><th>Критерий</th><th><a href={sources.everland}>Everland ↗</a></th><th><a href={sources.anton}>Антон тут рядом ↗</a></th><th>Место для каждого</th></tr></thead><tbody>{comparison.map(([key,...cols])=><tr key={key}><th scope="row">{key}</th>{cols.map(col=><td key={col}>{col}</td>)}</tr>)}</tbody></table></div></section>
- <section className="section mood-section" id="mood" tabIndex={-1}><div className="wrap"><h2>Moodboard</h2><div className="moodboard"><img src={img('hero')} width={1536} height={1024} loading="lazy" decoding="async" srcSet={`${img('hero-640')} 640w, ${img('hero-960')} 960w, ${img('hero')} 1536w`} sizes="(max-width: 840px) 65vw, 45vw" alt="Групповой портрет"/><div className="mood-paper">Бумага</div><img loading="lazy" decoding="async" src={img('portrait-1')} alt="Портрет крупным планом"/><div className="mood-warm" aria-label="Оранжевый и терракотовый"/><div className="hand mood-hand">Вместе!</div><div className="mood-type">Аа</div><img loading="lazy" decoding="async" src={brand('pattern-organic')} alt="Органичные формы"/><img loading="lazy" decoding="async" src={design('post')} alt="Коллаж для ВКонтакте"/><img loading="lazy" decoding="async" src={brand('pattern-people')} alt="Паттерн из фигур людей"/><img loading="lazy" decoding="async" src={design('outdoor')} alt="Визуализация городского стенда"/><img loading="lazy" decoding="async" src={img('creativity')} alt="Совместная работа в мастерской"/><img loading="lazy" decoding="async" src={brand('pattern-lines')} alt="Рукописные звёзды и линии"/></div></div></section>
- <section className="section wrap" id="concept" tabIndex={-1}><h2>От идеи к голосу кампании</h2><dl className="positioning">{positioning.map(([key,title,copy])=><div key={key}><dt>{key}</dt><dd><strong>{title}</strong><p>{copy}</p></dd></div>)}</dl></section>
- <section className="section tinted" id="identity" tabIndex={-1}><div className="wrap"><h2>Знак открытого круга</h2><div className="sketches">{sketches.map(([key,title,copy])=><article key={key}><img loading="lazy" decoding="async" src={brand(key)} alt={title}/><h3>{title}</h3><p>{copy}</p><a href={brand(key)} download>Скачать SVG</a></article>)}</div><div className="split construction"><img loading="lazy" decoding="async" src={brand('construction')} alt="Построение знака на круговой сетке с охранным полем"/><div><h3>Финальный знак</h3><p>Повороты и формы четырёх фигур собираются по круговым направляющим. Промежуток справа оставляет круг открытым. Охранное поле со всех сторон — диаметр головы фигуры, обозначенный X.</p></div></div><div className="versions">{versions.map(([key,title])=><a key={key} href={brand(key)} download><img loading="lazy" decoding="async" className={key==='light'?'darkmark':''} src={brand(key)} alt=""/><span>{title} <Download size={15}/></span></a>)}</div>
- <h3>Цвет и типографика</h3><div className="swatches">{colors.map(([name,code])=><button type="button" key={code} onClick={()=>void copyColor(code)} aria-label={'Копировать '+name+' '+code}><span style={{background:code}}/><b>{name}</b><small>{code}</small></button>)}</div><p role="status">{copy}</p><div className="split type-spec"><div><strong>Разные люди.</strong><p>Futura → Jost для кириллицы и веба.</p></div><div><strong className="hand">Равные возможности.</strong><p>Comic Sans → Bad Script для рукописных акцентов.</p></div></div>
- <h3>Три фирменных паттерна</h3><div className="patterns">{[['people','Люди'],['organic','Органичные формы'],['lines','Линии и звёзды']].map(([key,label])=><figure key={key}><img loading="lazy" decoding="async" src={brand('pattern-'+key)} alt={label+' на светлом фоне'}/><img loading="lazy" decoding="async" src={brand('pattern-'+key+'-dark')} alt={label+' на тёмном фоне'}/><figcaption>{label}</figcaption></figure>)}</div><AppLink className="button" to="/guide">Открыть гайдлайн <ArrowUpRight size={17}/></AppLink></div></section>
- <section className="section wrap" id="artifacts" tabIndex={-1}><h2>Готовые материалы</h2><Gallery details/><div className="extras">{extra.map(([key,title])=><a href={design(key)} download key={key}><img src={design(key)} alt="" loading="lazy"/>{title} <Download size={15}/></a>)}</div><p>Отдельные стикеры</p><div className="sticker-links">{['Каждый важен','Вместе','Будь собой','Ты не один','Разные = сильные','Есть место каждому','Фирменный знак','Фотоколлаж'].map((title,i)=><a key={title} aria-label={'Скачать стикер «'+title+'»'} href={design('sticker-'+(i+1))} download><img loading="lazy" decoding="async" src={design('sticker-'+(i+1))} alt={title}/></a>)}</div><Banner/><div className="split case-film"><div><h3>Вертикальный ролик</h3><Transcript/><a className="download" href={asset('downloads/campaign.mp4')} download>Скачать MP4</a></div><Film/></div><h3>Раскадровка</h3><ol className="storyboard">{scenes.map(([time,copy,action],i)=><li key={time}><a href={design('frame-'+(i+1))} download><img loading="lazy" decoding="async" src={design('frame-'+(i+1))} alt=""/>{time} · SVG</a><p><b>{copy}</b><br/>{action}</p></li>)}</ol></section>
- <section className="section tinted" id="strategy" tabIndex={-1}><div className="wrap"><h2>Две недели коммуникации</h2><div className="table-scroll strategy-table" tabIndex={0} role="region" aria-label="Каналы и задачи"><table><thead><tr><th>Канал</th><th>Носитель</th><th>Коммуникационная задача</th></tr></thead><tbody>{materials.map(([,title,,channel,task])=><tr key={title}><td>{channel}</td><th scope="row">{title}</th><td>{task}</td></tr>)}<tr><td>Веб</td><th scope="row">Лендинг</th><td>Объяснение идеи и мотивация присоединиться</td></tr></tbody></table></div><div className="table-scroll strategy-table plan-table" tabIndex={0} role="region" aria-label="Двухнедельный план"><table><thead><tr><th>Дни</th><th>Канал и материал</th><th>Действие</th></tr></thead><tbody>{days.map(([day,channel,action])=><tr key={day}><th scope="row">{day}</th><td>{channel}</td><td>{action}</td></tr>)}</tbody></table></div><p>Планируемые показатели — уникальный охват, вовлечённость (реакции, сохранения и репосты), переходы на сайт, доля посетителей, выполнивших целевое действие, и понимание ключевого сообщения по результатам опроса.</p></div></section>
- <section className="section wrap process"><h2>Как создавалась кампания</h2><ol className="process-list"><li><b>Исследование.</b> Материалы ВОЗ помогли различить одиночество и социальную изоляцию. Анализ Everland и «Антон тут рядом» подсказал, как ясно описывать способы участия.</li><li><b>Концепция.</b> Гипотезы об аудитории легли в основу пользовательского пути и призыва сделать первый шаг.</li><li><b>Арт-дирекция.</b> Moodboard объединил живую групповую фотографию, бумажные фактуры и тёплую палитру. Из трёх эскизов выбран открытый круг.</li><li><b>Производство.</b> Знак, слоганы и коллажи адаптированы к печати, социальным сетям, мерчу и вертикальному видео.</li><li><b>Проверка.</b> Интерфейс и файлы проверены технически. Реальные ответы участников дадут основания для изменения дизайна.</li></ol></section>
- <section className="section wrap" id="feedback" tabIndex={-1}><h2>Оцени визуальную концепцию</h2><Feedback/><h3>Корректировка дизайна</h3><p>Журнал пользовательских изменений пока пуст. После сбора ответов здесь фиксируются дата, наблюдение, принятое решение и результат повторной проверки.</p><h4>Техническое тестирование</h4><a href={asset('downloads/technical-checks.txt')} download>Скачать журнал технических проверок</a></section>
- </>;
+const comparison = [
+ ['Формат','format'],['Аудитория','audience'],['Основная идея','idea'],['Механика','mechanic'],
+ ['Визуальный стиль','style'],['Сильные стороны','strength'],['Что применяем','lesson'],['Чем мы отличаемся','difference'],
+] as const;
+const mood = [{id:'moodboard',title:'Moodboard',channel:'Визуальное исследование',format:'1300 × 810',audience:'Команда кампании',task:'Собрать визуальные ориентиры.',files:['campaign/moodboard.svg']}];
+
+function ChapterHeading({index, title}: {index: number; title: string}) {
+  return <div className="chapter-heading"><span aria-hidden="true">{String(index).padStart(2,'0')}</span><h2>{title}</h2></div>;
+}
+
+export function Campaign() {
+  const [copied, setCopied] = useState('');
+  async function copy(code: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied('Скопировано: ' + code);
+    } catch {
+      setCopied('Код для копирования: ' + code);
+    }
+  }
+
+  return <>
+    <section className="case-hero">
+      <div className="wrap">
+        <div><p className="eyebrow"><AppLink to="/">На главную <ArrowUpRight size={15}/></AppLink> / Вариант № 8</p><h1>Бежим вместе.<br/><em>Коммуникационная кампания.</em></h1><p>От исследования социальной проблемы до визуальной системы городского спортивного события.</p></div>
+        <div className="case-cover"><img src={design('poster')} alt="Городская афиша кампании «Бежим вместе»"/><Photo name="finish" alt="Участники пересекают финишную ленту"/><SportIcon name="spark"/></div>
+      </div>
+    </section>
+    <div className="case-index"><nav className="wrap" aria-label="Оглавление кейса">{chapters.map(([key,title],i) => <AppLink key={key} to={'/campaign#'+key}><small>{i+1}.</small> {title}</AppLink>)}</nav></div>
+
+    <section className="section wrap case-chapter" id="research" tabIndex={-1}>
+      <ChapterHeading index={1} title="Исследование"/>
+      <div className="split research-problem">
+        <div><h3>Анализ проблемы</h3><p>Доступность массового спорта складывается из инфраструктуры, организации и коммуникации. Покрытие, наклоны и санитарные зоны влияют на возможность пройти дистанцию. Непонятные правила, отсутствие сведений о сопровождении и стереотипы о том, кто считается «спортсменом», могут исключить человека ещё на этапе решения.</p><p>Кампания может снизить информационный барьер: заранее показать условия, объяснить роли и рассказать, как выбрать подходящий темп. Физические условия требуют проверки на месте.</p><a className="under" href={sources.report}>Глобальный доклад ВОЗ о справедливости в отношении здоровья, 2022 <ArrowUpRight size={16}/></a></div>
+        <div className="stat"><strong>1,3 млрд</strong><p>Оценка числа людей со значимой инвалидностью в мире — 16%, или примерно один из шести. Источник описывает глобальную распространённость, а не посещаемость спортивных событий.</p><a className="under" href={sources.who}>Информационный бюллетень ВОЗ · 07.03.2023 <ArrowUpRight size={16}/></a></div>
+      </div>
+      <h3>Анализ аналогов</h3><p>Сравниваем спортивные инициативы по механике и коммуникации. Они помогают понять, какие решения применимы в Новосибирске.</p>
+      <p className="table-hint">На узком экране таблицу можно прокрутить вправо.</p>
+      <div className="table-scroll comparison" tabIndex={0} role="region" aria-label="Сравнение спортивных инициатив">
+        <table><thead><tr><th scope="col">Критерий</th>{initiatives.map(item => <th scope="col" key={item.name}><a href={item.url}>{item.name} ↗</a></th>)}</tr></thead><tbody>
+          {comparison.map(([label,field]) => <tr key={field}><th scope="row">{label}</th>{initiatives.map(item => <td key={item.name}>{item[field]}</td>)}</tr>)}
+        </tbody></table>
+      </div>
+      <h3>Анализ целевой аудитории</h3>
+      <div className="table-scroll audience-table" tabIndex={0} role="region" aria-label="Потребности и каналы для сегментов аудитории"><table>
+        <thead><tr>{['Сегмент','Потребность','Мотивация','Барьер','Каналы','Призыв'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{segments.map(([label,...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
+      </table></div>
+      <h4>Три портрета · исследовательские гипотезы</h4>
+      <div className="case-audience">{portraits.map(([title,text],i) => <article key={title}><Photo name={i===1 ? 'family' : 'portrait-'+(i+1)} alt=""/><h4>{title}</h4><p>{text}</p></article>)}</div>
+      <h4>Путь участника</h4><ol className="journey">{journey.map(step => <li key={step}>{step}</li>)}</ol>
+    </section>
+
+    <section className="section mood-section" id="mood" tabIndex={-1}>
+      <div className="wrap case-chapter"><ChapterHeading index={2} title="Moodboard"/>
+        <div className="mood-wrap"><Gallery items={mood}/><div><h3>Асфальт, бумага, движение</h3><p>Пятнадцать визуальных элементов, от стартового номера и тёплой палитры до эмоционального финиша. Внешние ориентиры для принципов спортивного репортажа — официальные сайты <a href={sources.wings}>Wings for Life World Run</a> и <a href={sources.parkrun}>parkrun</a>. Фотографии на доске сгенерированы для проекта. Афиши, графика и набор цветов — собственные разработки.</p></div></div>
+      </div>
+    </section>
+
+    <section className="section wrap case-chapter" id="concept" tabIndex={-1}>
+      <ChapterHeading index={3} title="Концепция"/>
+      <div className="concept-quote"><SportIcon name="lanes"/><strong>Разные возможности.<br/>Общий финиш.</strong><SportIcon name="racer"/></div>
+      <dl className="positioning">{concept.map(([label, title, copy]) => <div key={label}><dt>{label}</dt><dd><strong>{title}</strong><p>{copy}</p></dd></div>)}</dl>
+    </section>
+
+    <section className="section logo-section" id="logo" tabIndex={-1}>
+      <div className="wrap case-chapter"><ChapterHeading index={4} title="Разработка логотипа"/>
+        <h3>Три эскиза</h3><div className="logo-sketches">{sketches.map(([key,title,text]) => <article key={key}><img src={brand(key)} alt={title} loading="lazy"/><h4>{title}</h4><p>{text}</p><a className="download" href={brand(key)} download><Download size={15}/> Скачать SVG</a></article>)}</div>
+        <div className="split logo-construction"><img src={brand('construction')} alt="Логотип на сетке с охранным полем и минимальным размером" loading="lazy"/><div><h3>От эскиза к знаку</h3><p>Сократили детали фигур, сблизили их и заменили дугу общей диагональю. У финального логотипа устойчивый контур, который читается на номере и в маленьком размере.</p><p>Охранное поле X равно диаметру головы бегуна. Полный логотип — от 32 мм в печати или 120 px на экране. Ниже используем знак, от 24 px.</p></div></div>
+        <h3>Версии и носители</h3>
+        <div className="versions">{logoVersions.map(([key,title]) => <a key={key} href={brand(key)} download><div className={'version-logo version-'+key}><img src={brand(key)} alt="" loading="lazy"/></div><span>{title} <Download size={15}/></span></a>)}</div>
+        <div className="logo-context">{['shirt-mock','bib-mock'].map((key,i) => <img src={design(key)} alt={i===0 ? 'Знак на футболке' : 'Знак на стартовом номере'} loading="lazy" key={key}/>)}</div>
+      </div>
+    </section>
+
+    <section className="section wrap case-chapter" id="identity" tabIndex={-1}>
+      <ChapterHeading index={5} title="Айдентика"/>
+      <h3>Цветовая палитра</h3>
+      <div className="swatches">{colors.map(([label,code]) => <button key={code} type="button" onClick={() => void copy(code)} aria-label={label+' '+code+' · Копировать HEX'}><span style={{background:code}}/><b>{label}</b><small>{' '}{code} <Copy size={12}/></small></button>)}</div>
+      <p className="copy-status" role="status">{copied}</p>
+      <h3>Типографика</h3><div className="type-spec split"><div><strong>500 м / 1 км / 3 км / 5 км</strong><p>Futura и кириллический Jost для крупных дистанций, навигации и основного текста.</p></div><div><span className="hand">Твой темп!</span><p>Comic Sans и Bad Script для коротких рукописных акцентов.</p></div></div>
+      <h3>Паттерны</h3><div className="patterns">{patterns.map(([key,title]) => <figure key={key}><img src={brand(key)} alt={title} loading="lazy"/><figcaption><a className="download" href={brand(key)} download>{title} <Download size={15}/></a></figcaption></figure>)}</div>
+      <h3>Фирменная графика</h3><div className="icon-library">{brandIcons.map(([key,title]) => <a key={key} href={brand('icon-'+key)} download><SportIcon name={key}/><span>{title}</span></a>)}</div>
+      <h3>Фотостиль</h3><div className="split identity-copy"><Photo name="accessible" alt="Спортсмены с разными способами мобильности проходят маршрут рядом"/><p>Тёплый дневной свет, участники в движении, кадр на уровне человека. Каждый действует самостоятельно или рядом с командой. Коллаж соединяет общий план, крупную деталь и бумажную рамку, сохраняя лица читаемыми. Изображения показывают концепцию будущего забега.</p></div>
+      <h3>Композиционные правила</h3><div className="split identity-copy"><img src={design('banner')} alt="Композиция баннера: текст на контрастном поле, фотографии и беговые линии справа" loading="lazy"/><p>Короткий заголовок занимает свободное поле, диагональ направляет взгляд к действию. Оранжевый — сигнал старта, графитовый — опора для контраста. Линии и шахматная лента указывают направление, не перекрывая лица, текст и важные детали.</p></div>
+    </section>
+
+    <section className="section materials-section" id="artifacts" tabIndex={-1}>
+      <div className="wrap case-chapter"><ChapterHeading index={6} title="Рекламные материалы"/>
+        <Gallery items={materials} variant="case"/>
+        <h3>Отдельные стикеры</h3><div className="sticker-links">{stickers.map((title,i) => <a key={title} href={design('sticker-'+(i+1))} download aria-label={'Скачать стикер: '+title}><img src={design('sticker-'+(i+1))} alt={title} loading="lazy"/></a>)}</div>
+        <h3>Интерактивный баннер</h3><Banner/>
+        <h3>Раскадровка</h3><ol className="storyboard">{scenes.map(([time,copy,action],i) => <li key={time}><a href={design('frame-'+(i+1))} download><img src={design('frame-'+(i+1))} alt="" loading="lazy"/>{time} · SVG</a><p><b>{copy}</b><br/>{action}</p></li>)}</ol><Transcript/>
+        <h3>Коммуникационная стратегия</h3><p>ВКонтакте знакомит с проектом. Сторис вовлекают, афиши привлекают внимание горожан, стикеры распространяют слоганы, мерч укрепляет принадлежность к команде. Баннер ведёт на лендинг, ролик передаёт эмоции, лендинг информирует и предлагает регистрацию.</p>
+        <div className="table-scroll strategy-table" tabIndex={0} role="region" aria-label="Двухнедельный план"><table><thead><tr><th>Период</th><th>Каналы</th><th>Что делаем</th></tr></thead><tbody>{stages.map(([time,channel,text]) => <tr key={time}><th scope="row">{time}</th><td>{channel}</td><td>{text}</td></tr>)}</tbody></table></div>
+        <h4>Планируемые показатели</h4><ul className="metrics">{metrics.map(metric => <li key={metric}>{metric}</li>)}</ul>
+      </div>
+    </section>
+
+    <section className="section wrap case-chapter" id="feedback" tabIndex={-1}>
+      <ChapterHeading index={7} title="Тестирование"/>
+      <p>План — пригласить 5–10 представителей аудитории из разных сегментов. Попросить найти подходящую роль, выбрать дистанцию и заполнить демонстрационную форму, затем оценить коммуникацию.</p>
+      <Feedback/>
+      <h3>Корректировка дизайна</h3><p>Подтверждённых пользовательских замечаний пока нет. После тестирования заполните журнал и приложите исходный и обновлённый макеты.</p>
+      <dl className="revision-log"><div><dt>До</dt><dd><a href={design('poster')} download>Исходная афиша · SVG</a></dd></div><div><dt>Проблема и обратная связь</dt><dd>Ожидают пользовательского тестирования.</dd></div><div><dt>Изменение и после</dt><dd>Будут добавлены после проверки гипотез.</dd></div></dl><h4>Техническая проверка</h4><a className="download" href={asset('downloads/technical-checks.txt')} download><Download size={16}/> Отчёт о проверке и исправлениях</a>
+    </section>
+    <section className="section guide-call" id="guide" tabIndex={-1}><div className="wrap case-chapter"><ChapterHeading index={8} title="Гайдлайн"/><p>Две страницы A4: основные и дополнительные версии знака, палитра и типографика, фотография, паттерны, рекламные носители и мерч.</p><div className="hero-actions"><AppLink className="button" to="/guide">Открыть гайдлайн <ArrowUpRight size={18}/></AppLink><a className="download" href={asset('downloads/brand-guide.pdf')} download><Download size={17}/> Скачать PDF</a></div></div></section>
+  </>;
 }
