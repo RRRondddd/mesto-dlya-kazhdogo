@@ -126,11 +126,11 @@ def photo_data(name):
         source.convert('RGB').save(data,format='JPEG',quality=84,optimize=True)
     return base64.b64encode(data.getvalue()).decode()
 
-def photo(name,x,y,w,h):
-    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{photo_data(name)}"/>'
+def photo(name,x,y,w,h,align="xMidYMid"):
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{align} slice" xlink:href="data:image/jpeg;base64,{photo_data(name)}"/>'
 
-def frame(name,x,y,w,h,angle=0):
-    return group(rect(-7,-7,w+14,h+14,LIGHT)+photo(name,0,0,w,h),x,y,1,angle)
+def frame(name,x,y,w,h,angle=0,align="xMidYMid"):
+    return group(rect(-7,-7,w+14,h+14,LIGHT)+photo(name,0,0,w,h,align),x,y,1,angle)
 
 def output_brand():
     for name in ICONS:
@@ -169,18 +169,18 @@ def social_art():
     post=rect(0,0,1080,1350,CREAM)+rect(0,0,1080,122,INK)+group(logo(LIGHT),55,12,.97)
     post+=text('НОВОСИБИРСК',729,78,33,LIGHT,width=300)
     post+=text('Разные возможности.',50,255,90,INK,width=980)+text('Общий финиш.',48,368,122,BRICK,width=981)
-    post+=poly('M0 511L1080 395V1043L0 1100Z',ORANGE)+frame('hero',65,484,877,535,-3)+frame('finish',699,776,325,296,7)+group(bib(),72,931,.31,-8)+group(lanes(LIGHT,1.4),634,716,4)
-    post+=text('Инклюзивный городской забег',54,1199,50,INK,width=970)+text('Выйди на старт',57,1295,74,INK)+group(icon('arrow'),879,1205,1.11)
+    post+=poly('M0 511L1080 395V1043L0 1100Z',ORANGE)+frame('post-pack',65,484,877,535,-3)+group(lanes(LIGHT,1.4),634,716,4)+frame('post-friends',699,776,325,296,7)+group(bib(),72,931,.31,-8)
+    post+=text('Городской забег для всех',54,1199,50,INK,width=970)+text('Выйди на старт',57,1295,74,INK)+group(icon('arrow'),879,1205,1.11)
     save('campaign','post',1080,1350,post,'Разные возможности. Общий финиш')
 
     story=rect(0,0,1080,1920,INK)+rect(0,0,1080,187,ORANGE)+group(logo(),51,40,1.15)
     story+=text('А ты готов',52,339,119,LIGHT)+text('выйти на старт?',50,486,131,LIGHT,width=980)
-    story+=frame('start',92,681,451,550,-10)+frame('family',535,647,414,502,9)+frame('accessible',339,965,548,408,-4)
+    story+=frame('story-prep',92,681,451,550,-10,'xMaxYMid')+frame('story-runners',535,647,414,502,9)+frame('story-wheel',339,965,548,408,-4)
     story+=group(icon('arrow',SAND),109,1186,1.51,-9)+group(checks(1080,44,22,INK,ORANGE),0,1456)
     story+=text('500 м / 1 км / 3 км / 5 км',56,1612,86,LIGHT,width=960)+text('Выбери свою',56,1744,80,SAND)+text('дистанцию',56,1840,102,SAND)
     save('campaign','story',1080,1920,story,'А ты готов выйти на старт?')
 
-    poster=rect(0,0,990,1400,ORANGE)+text('НОВОСИБИРСК',56,73,32)+group(icon('star'),821,77,1.1)+text('БЕЖИМ',47,238,167)+text('ВМЕСТЕ',45,405,180)+poly('M0 474L990 400V1002L0 1031Z',INK)+frame('hero',27,476,919,471,-2)+frame('sport',742,752,213,220,8)
+    poster=rect(0,0,990,1400,ORANGE)+text('НОВОСИБИРСК',56,73,32)+group(icon('star'),821,77,1.1)+text('БЕЖИМ',47,238,167)+text('ВМЕСТЕ',45,405,180)+poly('M0 474L990 400V1002L0 1031Z',INK)+frame('poster-action',27,476,919,471,-2,'xMidYMin')+frame('poster-finish',742,752,213,220,8)
     poster+=rect(0,984,990,416,CREAM)+group(checks(990,38,19,INK,CREAM),0,984)
     poster+=text('Разные возможности.',49,1110,61)+text('Общий финиш.',49,1169,61)+text('500 м / 1 км / 3 км / 5 км',50,1252,40,BRICK)
     poster+=group(logo(),48,1296,.83)+qr(800,1169,147)+text('Подробности',797,1352,23)
@@ -204,8 +204,8 @@ def banner(animated=False):
     base=rect(0,0,1200,628,INK)+poly('M514 0H1200V628H444Z',ORANGE)
     base+=f'<g class="track">{group(lanes(SAND,1.5),567,10,6)}</g>'
     base+=text('Твой темп.',44,212,105,LIGHT,width=500)+text('Общий финиш.',42,329,119,LIGHT,width=519)
-    base+=f'<g class="people">{frame("hero",615,98,532,354,-6)}</g><g class="people late">{frame("finish",877,353,270,205,8)}</g>'
-    base+=f'<g class="ribbon">{group(checks(350,42,21,INK,CREAM),766,52,1,7)}</g><g class="brand">{group(logo(LIGHT),44,390,1.08)}</g>'
+    base+=f'<g class="people">{frame("banner-pace",615,98,532,354,-6)}</g><g class="people late">{frame("banner-medals",877,353,270,205,8)}</g>'
+    base+=f'<g class="ribbon">{group(checks(310,36,18,INK,CREAM),766,12,1,5)}</g><g class="brand">{group(logo(LIGHT),44,390,1.08)}</g>'
     if not animated:
         return base+rect(47,508,310,64,ORANGE,3)+text('Выйти на старт',71,552,32,INK)
     return '<style>.track,.ribbon{animation:drift 2s ease-in-out 2 alternate}.late{animation-delay:.45s}.people,.brand{animation:arrive .7s both}.late,.brand{animation-delay:.25s}@keyframes drift{to{transform:translate(24px,6px)}}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){.track,.ribbon,.people,.brand{animation:none}}</style>'+base
@@ -228,14 +228,14 @@ def product_art():
         body=photo(name+'-base',0,0,600,600)+group(front,80,218,.19)+group(rear,374,223,.22)
         save('campaign',name+'-mock',600,600,body,'Форма: передняя и задняя стороны')
     save('campaign','tote-mock',600,600,photo('tote-base',0,0,600,600)+group(tote,151,284,.4,-2),'Шоппер на фото')
-    save('campaign','bib-mock',600,600,photo('bib-base',0,0,600,600)+group(bib(),189,229,.418,1),'Номер 008 на форме')
+    save('campaign','bib-mock',600,600,photo('bib-base',0,0,600,600)+group(bib(),193,232,.392,0),'Номер 008 на форме')
     save('campaign','medal-mock',600,600,photo('medal-base',0,0,600,600)+'<clipPath id="medal-face"><ellipse cx="160" cy="351" rx="121" ry="126"/></clipPath><g clip-path="url(#medal-face)">'+group(mark(BRICK,BRICK),85,311,1.14)+group(lanes(BRICK,2),84,352,1.62)+'</g>'+lines(['Каждый','финиш','важен'],344,327,37,BRICK,45)+group(checks(105,20,10,INK,ORANGE),85,116,1,-10)+group(checks(112,20,10,INK,ORANGE),367,116,1,7),'Медали и ленты')
 
 def moodboard(post,poster):
     # Fifteen reference tiles with varied sizes and overlaps.
     body=rect(0,0,1300,810,CREAM)+rect(0,0,1300,79,INK)+text('БЕЖИМ ВМЕСТЕ / MOODBOARD',29,54,39,LIGHT)
-    body+=frame('hero',36,120,680,345,-2)+frame('finish',765,109,263,236,4)+frame('sport',1042,112,210,210,-3)
-    body+=group(bib(),66,506,.29,-8)+frame('details',262,493,227,233,5)+frame('accessible',520,535,230,215,-6)
+    body+=frame('mood-group',36,120,680,345,-2,'xMidYMin')+frame('mood-fatigue',765,109,263,236,4)+frame('mood-speed',1042,112,210,210,-3)
+    body+=group(bib(),66,506,.29,-8)+frame('mood-kit',262,493,227,233,5)+frame('mood-tape',520,535,230,215,-6)
     body+=group(post,767,385,.19,4)+group(poster,995,387,.24,-3)
     body+=frame('shirt-base',1134,573,131,116,7)
     body+=group(checks(252,60,30,INK,ORANGE),398,426,1,-5)+group(icon('arrow'),922,677,.91,9)
@@ -280,11 +280,11 @@ def output_mockups():
 
 def frames():
     specs=[
-        (['У каждого','свой старт'],CREAM,['start','details']),
-        (['Свой темп'],ORANGE,['portrait-1','portrait-2','portrait-3']),
-        (['Свой путь'],INK,['accessible','amateur']),
-        (['Но одна','команда'],SAND,['hero','family','volunteers']),
-        (['Разные возможности.','Общий финиш'],BRICK,['finish']),
+        (['У каждого','свой старт'],CREAM,['film-shoes','film-bib']),
+        (['Свой темп'],ORANGE,['film-focus','film-fatigue','film-pride']),
+        (['Свой путь'],INK,['film-support','photo-style']),
+        (['Но одна','команда'],SAND,['film-friends','film-team','film-motion']),
+        (['Разные возможности.','Общий финиш'],BRICK,['film-finish']),
         (['Бежим','вместе'],CREAM,[]),
     ]
     for i,(captions,bg,pictures) in enumerate(specs,1):
@@ -295,6 +295,10 @@ def frames():
             layers=[group(mark(),58,296,2.8),group(checks(540,36,18,INK,ORANGE),0,679),rect(58,759,424,119,ORANGE,4)+text('Выйди на старт',88,836,51,INK,width=370)]
         elif len(pictures)==1:
             layers=[frame(pictures[0],26,298,485,532,-2),group(icon('ribbon',SAND),326,695,1.75)]
+        elif i==3:
+            layers=[frame(pictures[0],42,263,392,330,6),
+                    frame(pictures[1],145,470,337,337,-6),
+                    group(lanes(ORANGE,1.1),38,697,2.4)]
         else:
             width=392 if i!=2 else 298
             height=330 if i!=2 else 282

@@ -41,7 +41,7 @@ export function Campaign() {
     <section className="case-hero">
       <div className="wrap">
         <div><p className="eyebrow"><AppLink to="/">На главную <ArrowUpRight size={15}/></AppLink> / Вариант № 8</p><h1>Бежим вместе.<br/><em>Коммуникационная кампания.</em></h1><p>От исследования социальной проблемы до визуальной системы городского спортивного события.</p></div>
-        <div className="case-cover"><img src={design('poster')} alt="Городская афиша кампании «Бежим вместе»"/><Photo name="finish" alt="Участники пересекают финишную ленту"/><SportIcon name="spark"/></div>
+        <div className="case-cover"><img src={design('poster')} alt="Городская афиша кампании «Бежим вместе»"/><Photo name="case-medal" alt="Участница с медалью радуется финишу"/><SportIcon name="spark"/></div>
       </div>
     </section>
     <div className="case-index"><nav className="wrap" aria-label="Оглавление кейса">{chapters.map(([key,title],i) => <AppLink key={key} to={'/campaign#'+key}><small>{i+1}.</small> {title}</AppLink>)}</nav></div>
@@ -65,7 +65,7 @@ export function Campaign() {
         <tbody>{segments.map(([label,...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
       </table></div>
       <h4>Три портрета · исследовательские гипотезы</h4>
-      <div className="case-audience">{portraits.map(([title,text],i) => <article key={title}><Photo name={i===1 ? 'family' : 'portrait-'+(i+1)} alt=""/><h4>{title}</h4><p>{text}</p></article>)}</div>
+      <div className="case-audience">{portraits.map(([photo,title,text]) => <article key={title}><Photo name={photo} alt=""/><h4>{title}</h4><p>{text}</p></article>)}</div>
       <h4>Путь участника</h4><ol className="journey">{journey.map(step => <li key={step}>{step}</li>)}</ol>
     </section>
 
@@ -99,7 +99,7 @@ export function Campaign() {
       <h3>Типографика</h3><div className="type-spec split"><div><strong>500 м / 1 км / 3 км / 5 км</strong><p>Futura и кириллический Jost для крупных дистанций, навигации и основного текста.</p></div><div><span className="hand">Твой темп!</span><p>Comic Sans и Bad Script для коротких рукописных акцентов.</p></div></div>
       <h3>Паттерны</h3><div className="patterns">{patterns.map(([key,title]) => <figure key={key}><img src={brand(key)} alt={title} loading="lazy"/><figcaption><a className="download" href={brand(key)} download>{title} <Download size={15}/></a></figcaption></figure>)}</div>
       <h3>Фирменная графика</h3><div className="icon-library">{brandIcons.map(([key,title]) => <a key={key} href={brand('icon-'+key)} download><SportIcon name={key}/><span>{title}</span></a>)}</div>
-      <h3>Фотостиль</h3><div className="split identity-copy"><Photo name="accessible" alt="Спортсмены с разными способами мобильности проходят маршрут рядом"/><p>Тёплый дневной свет, участники в движении, кадр на уровне человека. Каждый действует самостоятельно или рядом с командой. Коллаж соединяет общий план, крупную деталь и бумажную рамку, сохраняя лица читаемыми. Изображения показывают концепцию будущего забега.</p></div>
+      <h3>Фотостиль</h3><div className="split identity-copy"><Photo name="photo-style" alt="Участница с беговым протезом и другой бегун на городском маршруте"/><p>Тёплый дневной свет, участники в движении, кадр на уровне человека. Каждый действует самостоятельно или рядом с командой. Коллаж соединяет общий план, крупную деталь и бумажную рамку, сохраняя лица читаемыми. Изображения показывают концепцию будущего забега.</p></div>
       <h3>Композиционные правила</h3><div className="split identity-copy"><img src={design('banner')} alt="Композиция баннера: текст на контрастном поле, фотографии и беговые линии справа" loading="lazy"/><p>Короткий заголовок занимает свободное поле, диагональ направляет взгляд к действию. Оранжевый — сигнал старта, графитовый — опора для контраста. Линии и шахматная лента указывают направление, не перекрывая лица, текст и важные детали.</p></div>
     </section>
 
